@@ -23,7 +23,7 @@
 
     :root {
       --bg-deep: #090e1a;
-      --bg-card: rgba(15, 23, 42, 0.82);
+      --bg-card: rgba(15, 23, 42, 0.84);
       --border: rgba(148, 163, 184, 0.18);
       --ink: #f8fafc;
       --ink-muted: #cbd5e1;
@@ -136,9 +136,9 @@
     }
 
     .slide-card {
-      width: min(1060px, 100%);
+      width: min(1080px, 100%);
       height: 100%;
-      max-height: 690px;
+      max-height: 700px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -170,9 +170,9 @@
       background:
         radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.12), transparent 40%),
         radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.08), transparent 40%),
-        rgba(10, 16, 30, 0.92);
+        rgba(10, 16, 30, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      padding: 20px 22px 16px;
+      padding: 18px 20px 14px;
       align-items: stretch;
       justify-content: flex-start;
       overflow-y: auto;
@@ -190,7 +190,7 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(8px);
@@ -213,8 +213,8 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-top: 32px;
+      gap: 12px;
+      padding-top: 30px;
       animation: zoomReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -227,20 +227,25 @@
 
     .principles-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 12px;
       flex: 1;
     }
 
     .principle-card {
+      grid-column: span 2;
       background: rgba(30, 41, 59, 0.65);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 14px;
-      padding: 14px 15px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .principle-card.is-wide {
+      grid-column: span 3;
     }
 
     .principle-card:hover {
@@ -270,9 +275,9 @@
 
     .principle-card p {
       margin: 0;
-      font-size: 11.8px;
+      font-size: 12px;
       color: var(--ink-muted);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .principle-ref {
@@ -294,25 +299,25 @@
     table.matrix {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11.8px;
       text-align: right;
     }
 
     table.matrix th {
-      background: rgba(30, 41, 59, 0.92);
+      background: rgba(30, 41, 59, 0.94);
       color: #e2e8f0;
       font-weight: 700;
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       white-space: nowrap;
     }
 
     table.matrix td {
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.11);
       color: var(--ink-muted);
       line-height: 1.65;
-      vertical-align: top;
+      vertical-align: middle;
     }
 
     table.matrix tr:last-child td {
@@ -364,32 +369,65 @@
       border: 1px solid rgba(59, 130, 246, 0.35);
     }
 
-    /* Two-Column Architecture Split */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      flex: 1;
+    /* Colored Progress Meters */
+    .ux-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
     }
 
-    .split-box {
+    .meter-bar {
+      width: 78px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .meter-fill {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .meter-high {
+      background: linear-gradient(90deg, #10b981, #34d399);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+    }
+
+    .meter-mid {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .meter-low {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Slide 13: Real Inventory Layout */
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 13px;
+    }
+
+    .inv-box {
       background: rgba(30, 41, 59, 0.62);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 14px;
-      padding: 15px 16px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .split-box.is-accent {
-      border-color: rgba(59, 130, 246, 0.35);
-      background: rgba(30, 58, 138, 0.16);
-    }
-
-    .split-box h3 {
+    .inv-box h3 {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #f8fafc;
       display: flex;
@@ -398,30 +436,42 @@
       gap: 8px;
     }
 
-    .split-list {
-      margin: 0;
-      padding: 0 18px 0 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-
-    .split-list strong {
-      color: #f1f5f9;
-    }
-
-    .visual-frame.is-rich code {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    .inv-sub {
       font-size: 11px;
-      background: rgba(148, 163, 184, 0.16);
-      color: #e2e8f0;
-      padding: 1px 5px;
-      border-radius: 5px;
+      color: #93c5fd;
+      font-weight: 600;
+      margin: 2px 0 3px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
       direction: ltr;
-      display: inline-block;
+      justify-content: flex-start;
+    }
+
+    .ctrl-tag {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10.6px;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ctrl-tag.is-flag {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(59, 130, 246, 0.34);
+      color: #bfdbfe;
+    }
+
+    .ctrl-tag.is-special {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(16, 185, 129, 0.34);
+      color: #a7f3d0;
     }
 
     .note-strip {
@@ -429,25 +479,20 @@
       border: 1px solid rgba(59, 130, 246, 0.28);
       border-radius: 11px;
       padding: 9px 13px;
-      font-size: 11.8px;
+      font-size: 11.6px;
       color: #bfdbfe;
       line-height: 1.65;
     }
 
-    .meter-bar {
-      width: 72px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.22);
-      overflow: hidden;
+    .visual-frame.is-rich code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10.8px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 5px;
+      direction: ltr;
       display: inline-block;
-      vertical-align: middle;
-      margin-left: 6px;
-    }
-
-    .meter-fill {
-      height: 100%;
-      border-radius: 999px;
     }
 
     /* Bottom Short UX Caption */
@@ -473,7 +518,7 @@
       font-size: 13px;
       color: var(--ink-muted);
       line-height: 1.7;
-      max-width: 820px;
+      max-width: 840px;
     }
 
     .ux-chip {
@@ -568,7 +613,7 @@
 
     /* Slide Overview Modal */
     dialog.toc-dialog {
-      width: min(820px, 92vw);
+      width: min(840px, 92vw);
       background: rgba(15, 23, 42, 0.96);
       color: var(--ink);
       border: 1px solid rgba(148, 163, 184, 0.28);
@@ -672,11 +717,15 @@
       }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .principles-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 1fr;
       }
-      .split-grid {
+      .principle-card,
+      .principle-card.is-wide {
+        grid-column: span 1;
+      }
+      .inventory-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -706,7 +755,7 @@
       <div class="deck-brand">
         <span class="brand-dot"></span>
         <span>فرمساز بصری نکو</span>
-        <span class="brand-badge">UX/UI + مستند تصمیمات فنی</span>
+        <span class="brand-badge">UX/UI + مستند تصمیمات طراحی</span>
       </div>
       <div class="deck-actions">
         <button id="tocBtn" type="button" class="pill-btn">📑 فهرست اسلایدها</button>
@@ -749,23 +798,23 @@
           tag: "۱. نمای کلی استودیو",
           uxChip: "معماری سه‌بخشی",
           title: "فضای کاری متمرکز و بدون شلوغی",
-          desc: "ابزارهای طراحی در راست، بوم فرم در مرکز و تنظیمات فیلد در چپ قرار دارند تا طراح بدون جابجایی بین صفحات و منوهای تو در تو، فرم را سریع بسازد."
+          desc: "کنترلرهای واقعی فرمساز (<code>Type of Information</code>) در راست، بوم فرم در مرکز و تنظیمات ستون در چپ قرار دارند تا بدون باز کردن مودال‌های تودرتو فرم طراحی شود."
         },
         {
           type: "image",
           image: "./assets/sec-palette.png",
           tag: "۲. پنل کنترلرها",
           uxChip: "اسکن سریع",
-          title: "چینش وسط‌چین کنترلرها همراه با جستجوی لحظه‌ای",
-          desc: "کنترلرها بدون تب‌های دسته‌بندی اضافی در یک شبکه متقارن و وسط‌چین نمایش داده می‌شوند تا طراح با یک نگاه یا جستجوی سریع ابزار موردنظر را پیدا کند."
+          title: "جایگزینی لیست کشویی با پنل بصری و جستجوی لحظه‌ای",
+          desc: "کنترلرهایی مثل <code>Text</code>، <code>Choice</code>، <code>Date Time</code>، <code>Lookup</code>، <code>Table</code> و <code>Advance Table</code> به‌جای یک دراپ‌داون طولانی، با جستجوی سریع و کشیدن روی بوم در دسترس هستند."
         },
         {
           type: "image",
           image: "./assets/sec-canvas.png",
           tag: "۳. علت چیدمان ۲ ستونه",
           uxChip: "ریتم و خوانایی",
-          title: "چرا حداکثر ۲ ستون به‌جای ۳ ستون؟",
-          desc: "در دموهای اولیه ۳ ستون بررسی شد، اما در فرم‌های طولانی باعث فشردگی و خطای چشمی می‌شد؛ محدودیت ۲ ستون (نیم‌عرض ۱/۲ و تمام‌عرض ۱/۱) نظم بصری و سرعت تکمیل فرم را تضمین می‌کند."
+          title: "چرا حداکثر ۲ ستون در هر ردیف؟",
+          desc: "در دموهای اولیه ۳ ستون بررسی شد، اما در فرم‌های طولانی باعث فشردگی و خطای چشمی می‌شد؛ سقف ۲ ستون (نیم‌عرض ۱/۲ و تمام‌عرض ۱/۱) نظم بصری و خوانایی فرم را حفظ می‌کند."
         },
         {
           type: "image",
@@ -773,94 +822,88 @@
           tag: "۴. جابجایی هوشمند",
           uxChip: "Drag & Drop",
           title: "جابجایی آزاد در جای خالی و کوچک‌شدن خودکار",
-          desc: "طراح می‌تواند هر فیلد (حتی تمام‌عرض مثل توضیحات) را به جای خالی کنار فیلد دیگر بکشد تا عرض آن خودکار به نیم‌عرض تبدیل شده و در همان ستون بنشیند."
+          desc: "هر کنترلر (حتی موارد تمام‌عرض مثل <code>RichText</code> یا <code>Description</code>) را می‌توان به جای خالی کنار فیلد دیگر کشید تا عرض آن خودکار به نیم‌عرض تبدیل شده و در همان ردیف بنشیند."
         },
         {
           type: "image",
           image: "./assets/sec-card.png",
           tag: "۵. کنترل‌های روی کارت",
           uxChip: "ویرایش مستقیم",
-          title: "حذف سریع، تغییر عرض (۱/۱ و ۱/۲) و جهت RTL/LTR",
-          desc: "ابزارهای پرکاربرد روی خود کارت قرار دارند تا بدون مراجعه به پنل کناری، فیلد را با ضربدر بالا چپ حذف کنید، عرضش را تغییر دهید یا جهت و تقویمش را سوییچ کنید."
+          title: "حذف سریع، تغییر عرض (۱/۱ و ۱/۲) و جهت Right to Left",
+          desc: "ابزارهای پرکاربرد روی خود کارت قرار دارند تا بدون مراجعه به پنل کناری، فیلد را با ضربدر بالا چپ حذف کنید، عرضش را تغییر دهید یا جهت (<code>Right to Left</code>) و تقویمش را عوض کنید."
         },
         {
           type: "image",
           image: "./assets/sec-inspector-top.png",
           tag: "۶. مشخصات و رنگ‌بندی",
-          uxChip: "برچسب دوزبانه + رنگ",
-          title: "عنوان فارسی/انگلیسی (FA/EN) و ۶ رنگ تاکید استاندارد",
-          desc: "برای هر فیلد برچسب دوزبانه و متن راهنما تعریف می‌شود. به‌جای انتخاب رنگ آزاد (که ظاهر فرم را ناهماهنگ می‌کند)، ۶ رنگ تاکید استاندارد برای تمایز فیلدهای مهم در نظر گرفته شده است."
+          uxChip: "FA/EN + رنگ تاکید",
+          title: "فیلد Name (FA/EN)، Description و ۶ رنگ تاکید استاندارد",
+          desc: "تنظیمات اصلی <code>Name</code> (دوزبانه با دکمه <code>FA</code>) و <code>Description</code> در بالای پنل سمت چپ قرار دارد و با ۶ رنگ آماده می‌توان فیلدهای مهم را در نگاه اول متمایز کرد."
         },
         {
           type: "image",
           image: "./assets/sec-inspector-wf.png",
           tag: "۷. تنظیمات گردشکار و حذف",
-          uxChip: "دسترسی دوگانه",
-          title: "تنظیمات گردشکار و مسیر دوم حذف فیلد در پایین پنل",
-          desc: "علاوه بر ضربدر روی کارت، دکمه‌ی حذف فیلد در پایین پنل تنظیمات نیز قرار دارد. تنظیمات گردشکار (ترتیب، کد چاپ، دستور، WfBox و پرچم‌های اجباری/ویرایش) به‌صورت یکجا تفکیک شده‌اند."
+          uxChip: "فیلدهای واقعی",
+          title: "Order، Print Code، Command، Allowed WfBox Name و دسترسی‌ها",
+          desc: "تمام فیلدهای گردشکار نسخه فعلی (<code>Order</code>، <code>Print Code</code>، <code>Command</code>، <code>Allowed WfBox Name</code> و چک‌باکس‌های <code>Is Required In Wf</code>، <code>Is Editable By Receiver</code>، <code>Is Editable in Workflow</code> و <code>Show in Alert</code>) به‌همراه مسیر دوم حذف در پایین پنل هستند."
         },
         {
           type: "image",
           image: "./assets/sec-calendar.png",
           tag: "۸. تقویم هوشمند",
           uxChip: "شمسی · قمری · میلادی",
-          title: "تقویم یکپارچه با سوییچ سریع PE / GE",
-          desc: "فیلد تاریخ هم‌زمان از تقویم شمسی و قمری پشتیبانی می‌کند و با زدن دکمه‌ی PE / GE روی خود فیلد می‌توان تقویم آن را بین شمسی و میلادی تغییر داد."
+          title: "کنترلر Date Time با تقویم یکپارچه و سوییچ PE / GE",
+          desc: "فیلد <code>Date Time</code> هم‌زمان از تقویم شمسی و قمری پشتیبانی می‌کند و با زدن دکمه‌ی <code>PE / GE</code> روی خود کارت می‌توان تقویم آن را بین شمسی و میلادی تغییر داد."
         },
         {
           type: "image",
           image: "./assets/sec-preview.png",
           tag: "۹. پیش‌نمایش زنده",
           uxChip: "دسکتاپ و موبایل",
-          title: "آزمایش واقعی فرم در دسکتاپ و موبایل (با انتخاب فونت)",
-          desc: "پیش از ذخیره نهایی، تمام ورودی‌ها، لیست‌ها و تقویم‌ها به‌صورت تعاملی در دو نمای دسکتاپ و موبایل بررسی می‌شوند. انتخاب فونت (ایران‌سنس/وزیرمتن) در دمو فعلاً سراسری برای نمایش است."
+          title: "آزمایش واقعی فرم در دسکتاپ و موبایل پیش از ذخیره",
+          desc: "پیش از ذخیره نهایی، تمام ورودی‌ها، لیست‌های انتخابی و تقویم‌ها به‌صورت تعاملی در دو نمای دسکتاپ و موبایل بررسی می‌شوند تا از درست بودن چیدمان مطمئن شویم."
         },
         {
           type: "rich",
           isDecision: true,
           tag: "۱۰. مبنای R&D و بنچمارک UX",
-          uxChip: "اصول طراحی",
-          title: "۶ اصل کلیدی که طراحی فرمساز را هدایت کردند",
-          desc: "انتخاب محدودیت‌ها و ابزارهای فرمساز بر اساس الگوهای استاندارد فرم‌سازهای سازمانی (نه صرفاً سلیقه بصری) انجام شده است.",
+          uxChip: "۵ اصل کلیدی",
+          title: "۵ اصل طراحی که ساختار فرمساز بر پایه آن‌ها شکل گرفته",
+          desc: "انتخاب محدودیت‌ها و ابزارهای فرمساز بر اساس الگوهای استاندارد فرم‌سازهای سازمانی (نه صرفاً سلیقه ظاهری) انجام شده است.",
           html: `
             <div class="rich-content">
-              <p class="rich-lead">در بررسی و R&amp;D منابع UX فرم‌سازهای مدرن سازمانی، ۶ معیار اصلی بیشترین اثر را روی سرعت طراحی و رضایت کاربر نهایی دارند:</p>
+              <p class="rich-lead">در بررسی منابع UX فرم‌سازهای سازمانی، این ۵ اصل بیشترین تاثیر را روی سرعت طراحی فرم و راحتی کاربر هنگام پرکردن آن دارند:</p>
               <div class="principles-grid">
                 <div class="principle-card">
                   <span class="principle-num">۱</span>
-                  <h3>چیدمان تک‌ستونه یا حداکثر ۲ ستونه</h3>
-                  <p>کاهش حرکت چشم، خوانایی بهتر و کاهش خطای پرکردن در فرم‌های طولانی سازمانی. چیدمان ۳+ ستون باعث شلوغی و افت نرخ تکمیل می‌شود.</p>
+                  <h3>چیدمان حداکثر ۲ ستونه</h3>
+                  <p>کاهش حرکت چشم، خوانایی بهتر و کاهش خطای پرکردن در فرم‌های طولانی. قرار دادن ۳ یا ۴ ستون کنار هم باعث فشردگی فیلدها و خستگی کاربر می‌شود.</p>
                   <span class="principle-ref">منبع: Baymard / NN/g Form UX</span>
                 </div>
                 <div class="principle-card">
                   <span class="principle-num">۲</span>
-                  <h3>محدودیت هوشمند در انتخاب‌ها</h3>
-                  <p>استفاده از ۶ رنگ تاکید استاندارد به‌جای Color Picker آزاد، هم خوانایی و دسترسی‌پذیری را حفظ می‌کند و هم دیتابیس را تمیز نگه می‌دارد.</p>
+                  <h3>محدودیت هوشمند در رنگ‌ها</h3>
+                  <p>استفاده از ۶ رنگ آماده به‌جای انتخاب رنگ آزاد، ظاهر تمام فرم‌ها را یکدست نگه می‌دارد و جلوگیری می‌کند رنگ‌هایی انتخاب شود که متن روی آن‌ها ناخوانا باشد.</p>
                   <span class="principle-ref">منبع: Design Tokens &amp; Hick's Law</span>
                 </div>
                 <div class="principle-card">
                   <span class="principle-num">۳</span>
-                  <h3>ویرایش مستقیم و کاهش کلیک</h3>
-                  <p>قرار دادن اکشن‌های پرتکرار (حذف، تغییر عرض ۱/۱ و ۱/۲، سوییچ RTL/LTR و PE/GE) روی خود کارت فیلد، زمان طراحی را به‌شدت کم می‌کند.</p>
+                  <h3>ویرایش مستقیم روی کارت</h3>
+                  <p>قرار دادن دکمه‌های پرکاربرد (حذف، تغییر عرض ۱/۱ و ۱/۲، سوییچ <code>Right to Left</code> و <code>PE/GE</code>) روی خود فیلد باعث می‌شود برای کارهای ساده مدام به پنل کناری مراجعه نکنیم.</p>
                   <span class="principle-ref">منبع: Direct Manipulation UX</span>
                 </div>
-                <div class="principle-card">
+                <div class="principle-card is-wide">
                   <span class="principle-num">۴</span>
-                  <h3>تفکیک تنظیمات عمومی و اختصاصی</h3>
-                  <p>نشان دادن فقط تنظیمات پرکاربرد در بالای پنل و جمع‌کردن تنظیمات گردشکار در پایین، از بار شناختی (Cognitive Load) طراح می‌کاهد.</p>
+                  <h3>چینش اولویت‌دار در پنل تنظیمات (شلوغ نکردن بخش اصلی)</h3>
+                  <p>تنظیمات پرکاربرد هر فیلد مثل <code>Name</code> و <code>Description</code> در بالای پنل سمت چپ همیشه جلوی چشم هستند؛ ولی تنظیمات فنی‌تر و کم‌مصرف‌تر (مثل <code>Allowed WfBox Name</code>، <code>Print Code</code>، <code>Show in Tab</code> و <code>Program Meta ColumnName</code>) پایین‌تر قرار می‌گیرند تا صفحه شلوغ و گیج‌کننده نشود.</p>
                   <span class="principle-ref">منبع: Progressive Disclosure</span>
                 </div>
-                <div class="principle-card">
+                <div class="principle-card is-wide">
                   <span class="principle-num">۵</span>
-                  <h3>پیش‌نمایش واقعی پیش از انتشار</h3>
-                  <p>دیدن دقیق رندر دسکتاپ و موبایل با داده تعاملی (لیست، تقویم، اعتبارسنجی) قبل از ذخیره، خطای رفت‌وبرگشت بین ادمین و کلاینت را حذف می‌کند.</p>
+                  <h3>پیش‌نمایش واقعی قبل از ذخیره نهایی</h3>
+                  <p>دیدن دقیق ظاهر و رفتار فرم در دسکتاپ و موبایل (قبل از انتشار فرم) خطای چیدمان را در همان لحظه طراحی مشخص می‌کند و نیاز به تست و ویرایش‌های رفت‌وبرگشتی را کم می‌کند.</p>
                   <span class="principle-ref">منبع: WYSIWYG Builder Standards</span>
-                </div>
-                <div class="principle-card">
-                  <span class="principle-num">۶</span>
-                  <h3>پایداری مدل داده و پکیج دیتا</h3>
-                  <p>هر پراپرتیِ اضافه‌شده روی فیلد به یک ستون/کلید در دیتابیس و API تبدیل می‌شود؛ ویژگی‌های تزئینی کم‌ارزش نباید پرفورمنس را درگیر کنند.</p>
-                  <span class="principle-ref">منبع: Schema Economy Principle</span>
                 </div>
               </div>
             </div>
@@ -870,9 +913,9 @@
           type: "rich",
           isDecision: true,
           tag: "۱۱. ماتریس تصمیمات و محدودیت‌ها",
-          uxChip: "آماده کامنت‌گذاری",
-          title: "جدول «می‌خواهیم / نمی‌خواهیم» برای تایید نهایی",
-          desc: "این جدول دقیقاً مشخص می‌کند چه قابلیت‌هایی در نسخه نهایی قفل/محدود می‌شوند تا دکتر و تیم فنی مستقیماً روی هر ردیف نظر بدهند.",
+          uxChip: "جدول تصمیمات",
+          title: "جدول «می‌خواهیم / نمی‌خواهیم» برای تایید محدودیت‌های طراحی",
+          desc: "این جدول مشخص می‌کند هر قابلیت دقیقاً با چه محدودیتی در نسخه نهایی پیاده‌سازی می‌شود تا تصمیم‌گیری و کامنت‌گذاری ساده و شفاف باشد.",
           html: `
             <div class="rich-content">
               <div class="matrix-wrap">
@@ -882,65 +925,58 @@
                       <th>آیتم / ویژگی</th>
                       <th>پیشنهاد طراحی</th>
                       <th>وضعیت</th>
-                      <th>محدودیت / توضیح فنی</th>
-                      <th>نیاز به نظر دکتر</th>
+                      <th>توضیح ساده و کاربردی</th>
+                      <th>تصمیم مورد نیاز</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td class="col-title">تعداد ستون در هر ردیف</td>
-                      <td>حداکثر ۲ ستون (به‌جای ۳ ستون)</td>
+                      <td>حداکثر ۲ ستون</td>
                       <td><span class="status-chip status-yes">✓ می‌خواهیم</span></td>
-                      <td>در هر ردیف حداکثر ۲ کنترل نیم‌عرض یا ۱ کنترل تمام‌عرض</td>
+                      <td>در هر ردیف یا ۲ کنترلر کنار هم قرار می‌گیرند یا ۱ کنترلر تمام‌عرض (جلوگیری از شلوغی فرم).</td>
                       <td>تایید سقف ۲ ستون؟</td>
                     </tr>
                     <tr>
-                      <td class="col-title">سایز (عرض) کنترل‌ها</td>
-                      <td>استاندارد دوحالته: ۱/۲ و ۱/۱</td>
+                      <td class="col-title">اندازه (عرض) کنترلرها</td>
+                      <td>فقط ۲ اندازه: نصف ردیف یا کل ردیف</td>
                       <td><span class="status-chip status-limited">◐ محدود</span></td>
-                      <td>عدم پشتیبانی از Resize پیکسلی آزاد برای حفظ ریسپانسیو موبایل</td>
+                      <td>امکان کشیدن دلخواه لبه فیلد برای عرض‌های مختلف نداریم تا فرم در موبایل و تبلت منظم بماند.</td>
                       <td>تایید ۲ اندازه ثابت؟</td>
                     </tr>
                     <tr>
                       <td class="col-title">رنگ تاکید فیلد</td>
-                      <td>۶ رنگ استاندارد از پیش تعریف‌شده</td>
+                      <td>۶ رنگ استاندارد آماده</td>
                       <td><span class="status-chip status-limited">◐ محدود</span></td>
-                      <td>ذخیره به‌صورت کد کوتاه (<code>blue</code>، <code>red</code> و...) نه رنگ هگز دلخواه</td>
-                      <td>حذف یا حفظ ۶ رنگ؟</td>
+                      <td>به‌جای انتخاب هر رنگی از پالت آزاد، فقط از ۶ رنگ هماهنگ استفاده می‌شود تا متن همیشه خوانا بماند.</td>
+                      <td>حفظ ۶ رنگ یا حذف؟</td>
                     </tr>
                     <tr>
-                      <td class="col-title">تغییر فونت</td>
-                      <td>عدم تغییر فونت به ازای هر فیلد</td>
-                      <td><span class="status-chip status-review">? نیازمند تصمیم</span></td>
-                      <td>فونت یا کل سیستم ثابت باشد یا فقط یک تنظیم سراسری روی فرم</td>
-                      <td>سراسری باشد یا حذف شود؟</td>
-                    </tr>
-                    <tr>
-                      <td class="col-title">جهت نوشتار (RTL / LTR)</td>
-                      <td>قابل تنظیم به ازای هر فیلد</td>
+                      <td class="col-title">جهت نوشتار (<code>Right to Left</code>)</td>
+                      <td>قابل تنظیم برای هر فیلد</td>
                       <td><span class="status-chip status-yes">✓ می‌خواهیم</span></td>
-                      <td>برای فیلدهای کد، ایمیل یا برچسب انگلیسی بسیار کاربردی است</td>
-                      <td>تایید به ازای هر فیلد؟</td>
+                      <td>این گزینه در نسخه فعلی هم هست؛ برای فیلدهایی مثل کد، ایمیل یا متن انگلیسی بسیار کاربردی است.</td>
+                      <td>تایید برای هر فیلد؟</td>
                     </tr>
                     <tr>
-                      <td class="col-title">برچسب دوزبانه (FA / EN)</td>
+                      <td class="col-title">عنوان دوزبانه (<code>FA / EN</code>)</td>
                       <td>پشتیبانی برای هر فیلد</td>
                       <td><span class="status-chip status-yes">✓ می‌خواهیم</span></td>
-                      <td>ذخیره مستقل عنوان فارسی و انگلیسی در پکیج دیتا</td>
-                      <td>تایید پیش‌فرض؟</td>
+                      <td>مطابق نسخه فعلی، دکمه <code>FA</code> کنار فیلد <code>Name</code> برای ثبت عنوان فارسی و انگلیسی حفظ می‌شود.</td>
+                      <td>تایید؟</td>
                     </tr>
                     <tr>
-                      <td class="col-title">سوییچ تقویم (PE / GE)</td>
-                      <td>به ازای هر فیلد تاریخ</td>
+                      <td class="col-title">سوییچ تقویم (<code>PE / GE</code>)</td>
+                      <td>برای کنترلر <code>Date Time</code></td>
                       <td><span class="status-chip status-yes">✓ می‌خواهیم</span></td>
-                      <td>پشتیبانی یکپارچه از شمسی، قمری و میلادی با یک کلید ذخیره</td>
+                      <td>هر فیلد تاریخ می‌تواند روی شمسی/قمری یا میلادی تنظیم شود و روی همان کارت سوییچ گردد.</td>
                       <td>تایید پیش‌فرض شمسی؟</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <div class="note-strip">
-                <strong>هدف این اسلاید:</strong> تبدیل بحث سلیقه‌ای به تصمیم شفاف — هر ردیفی که علامت «؟» دارد تا قبل از شروع کدنویسی بک‌اند و کلاینت ری‌اکت تعیین تکلیف می‌شود.
+                <strong>هدف این جدول:</strong> مشخص کردن دقیق محدودیت‌ها پیش از شروع پیاده‌سازی نهایی، تا همه اعضای تیم درباره رفتار واقعی فرم‌ساز هم‌نظر باشند.
               </div>
             </div>
           `
@@ -950,8 +986,8 @@
           isDecision: true,
           tag: "۱۲. موازنه UX و Performance",
           uxChip: "اثر روی دیتابیس",
-          title: "هر ویژگی چقدر ارزش UX دارد و چه هزینه‌ای روی سیستم می‌گذارد؟",
-          desc: "مقایسه مستقیم سود تجربه کاربری در برابر سربار دیتابیس، پیچیدگی پکیج دیتا و پرفورمنس رندر کلاینت (وب و موبایل).",
+          title: "هر ویژگی چقدر به کاربر کمک می‌کند و چه هزینه‌ای روی سیستم دارد؟",
+          desc: "مقایسه ساده و شفاف بین میزان بهبود تجربه کاربری (UX)، حجم/پیچیدگی ذخیره‌سازی در دیتابیس و سرعت نمایش فرم.",
           html: `
             <div class="rich-content">
               <div class="matrix-wrap">
@@ -959,60 +995,50 @@
                   <thead>
                     <tr>
                       <th>ویژگی</th>
-                      <th>اثر مثبت روی UX</th>
-                      <th>سربار دیتابیس / API</th>
-                      <th>هزینه رندر / کلاینت</th>
-                      <th>نتیجه موازنه</th>
+                      <th>اثر مثبت روی UX (اهمیت)</th>
+                      <th>اثر روی دیتابیس و علت</th>
+                      <th>اثر روی سرعت / ظاهر فرم</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="col-title">گرید ۲ ستونه + Span (۱/۲ و ۱/۱)</td>
-                      <td><span class="meter-bar"><span class="meter-fill" style="width:95%;background:#10b981;"></span></span>بسیار زیاد</td>
-                      <td>بسیار کم (۱ عدد <code>span</code> و <code>row/col</code>)</td>
-                      <td>بسیار کم (CSS Grid ساده)</td>
-                      <td><span class="status-chip status-yes">ارزش بالا</span></td>
+                      <td class="col-title">چیدمان ۲ ستونه (نصف / کامل)</td>
+                      <td><span class="ux-meter"><span class="meter-bar"><span class="meter-fill meter-high" style="width:94%;"></span></span>بسیار زیاد</span></td>
+                      <td><strong>خیلی کم:</strong> برای هر فیلد فقط شماره ردیف و ستون (عدد ۱ یا ۲) ذخیره می‌شود.</td>
+                      <td><strong>عالی:</strong> در دسکتاپ و موبایل بدون به‌هم‌ریختگی و با سرعت بالا نمایش داده می‌شود.</td>
                     </tr>
                     <tr>
-                      <td class="col-title">Resize آزاد پیکسلی (پیشنهاد رد شده)</td>
-                      <td><span class="meter-bar"><span class="meter-fill" style="width:35%;background:#f59e0b;"></span></span>کم</td>
-                      <td>زیاد (عرض/ارتفاع برای هر دیوایس)</td>
-                      <td>زیاد (شکستن چیدمان موبایل)</td>
-                      <td><span class="status-chip status-no">توصیه نمی‌شود</span></td>
+                      <td class="col-title">تغییر عرض دلخواه با موس (پیکسلی)</td>
+                      <td><span class="ux-meter"><span class="meter-bar"><span class="meter-fill meter-low" style="width:28%;"></span></span>کم</span></td>
+                      <td><strong>زیاد:</strong> اگر کاربر عرض دلخواه بدهد، برای هر فیلد باید چند اندازه جداگانه (دسکتاپ، تبلت، موبایل) در دیتابیس ذخیره و مدیریت شود.</td>
+                      <td><strong>ریسک بالا:</strong> باعث به‌هم‌ریختگی چیدمان در نمایشگرهای کوچک‌تر و سنگین‌شدن محاسبات صفحه می‌شود.</td>
                     </tr>
                     <tr>
-                      <td class="col-title">۶ رنگ تاکید ثابت (Enum)</td>
-                      <td><span class="meter-bar"><span class="meter-fill" style="width:70%;background:#10b981;"></span></span>متوسط رو به بالا</td>
-                      <td>کم (۱ رشته کوتاه / nullable)</td>
-                      <td>بسیار کم (کلاس CSS ثابت)</td>
-                      <td><span class="status-chip status-yes">مقرون‌به‌صرفه</span></td>
+                      <td class="col-title">۶ رنگ تاکید آماده</td>
+                      <td><span class="ux-meter"><span class="meter-bar"><span class="meter-fill meter-mid" style="width:65%;"></span></span>متوسط</span></td>
+                      <td><strong>خیلی کم:</strong> فقط یک اسم کوتاه (مثل <code>blue</code> یا <code>red</code>) کنار اطلاعات فیلد ذخیره می‌شود.</td>
+                      <td><strong>سریع و یکدست:</strong> از استایل آماده استفاده می‌کند و ظاهر فرم همیشه خوانا می‌ماند.</td>
                     </tr>
                     <tr>
-                      <td class="col-title">رنگ آزاد (Hex Color Picker)</td>
-                      <td><span class="meter-bar"><span class="meter-fill" style="width:30%;background:#ef4444;"></span></span>کم (ریسک ناهماهنگی)</td>
-                      <td>متوسط (اعتبارسنجی + ذخیره هگز)</td>
-                      <td>متوسط (inline style و کنتراست)</td>
-                      <td><span class="status-chip status-no">توصیه نمی‌شود</span></td>
+                      <td class="col-title">پالت رنگ آزاد (انتخاب هر کد رنگ)</td>
+                      <td><span class="ux-meter"><span class="meter-bar"><span class="meter-fill meter-low" style="width:25%;"></span></span>کم</span></td>
+                      <td><strong>متوسط:</strong> باید کد رنگ دقیق در دیتابیس ذخیره و چک شود تا مقدار نامعتبر وارد نشود.</td>
+                      <td><strong>نامنظم:</strong> کاربر ممکن است رنگ بسیار روشن یا جیغ انتخاب کند که خوانایی متن روی آن از بین برود.</td>
                     </tr>
                     <tr>
-                      <td class="col-title">فونت مستقل به ازای هر فیلد</td>
-                      <td><span class="meter-bar"><span class="meter-fill" style="width:20%;background:#ef4444;"></span></span>بسیار کم</td>
-                      <td>متوسط (۱ فیلد اضافه روی همه رکوردها)</td>
-                      <td>زیاد (لود چند فونت سنگین)</td>
-                      <td><span class="status-chip status-no">حذف از فیلد</span></td>
-                    </tr>
-                    <tr>
-                      <td class="col-title">RTL/LTR + FA/EN + تقویم PE/GE</td>
-                      <td><span class="meter-bar"><span class="meter-fill" style="width:88%;background:#10b981;"></span></span>زیاد</td>
-                      <td>کم (کلیدهای بومی‌سازی ساده)</td>
-                      <td>کم (تغییر جهت و فرمت ورودی)</td>
-                      <td><span class="status-chip status-yes">ضروری</span></td>
+                      <td class="col-title">چینش <code>Right to Left</code> + <code>FA/EN</code> + <code>PE/GE</code></td>
+                      <td><span class="ux-meter"><span class="meter-bar"><span class="meter-fill meter-high" style="width:88%;"></span></span>زیاد</span></td>
+                      <td><strong>کم:</strong> چند کلید ساده و مشخص است که بخشی از آن در نسخه فعلی هم ذخیره می‌شود.</td>
+                      <td><strong>سریع:</strong> روی نمایش ورودی‌های فارسی، انگلیسی و تاریخ تاثیر مستقیم و ضروری دارد.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <div class="note-strip">
-                <strong>جمع‌بندی فنی:</strong> با حذف ویژگی‌های کم‌بازده (فونت فیلد‌به‌فیلد، رنگ آزاد، سایز پیکسلی) پکیج JSON فرم سبک باقی می‌ماند و بدون افت پرفورمنس در وب و موبایل رندر می‌شود.
+                <strong>راهنمای رنگ نمودار اهمیت:</strong>
+                <span class="status-chip status-yes" style="margin:0 4px;">سبز = ارزش زیاد</span>
+                <span class="status-chip status-limited" style="margin:0 4px;">نارنجی = ارزش متوسط</span>
+                <span class="status-chip status-no" style="margin:0 4px;">قرمز = ارزش کم</span>
               </div>
             </div>
           `
@@ -1020,34 +1046,113 @@
         {
           type: "rich",
           isDecision: true,
-          tag: "۱۳. سازگاری با نسخه قبلی و فاز بعد",
-          uxChip: "معماری کنترل‌ها",
-          title: "تفکیک ویژگی‌های عمومی و اختصاصی + هماهنگی با کلاینت",
-          desc: "تضمین می‌شود تمام قابلیت‌های فنی قبلی کنترل‌های خاص (مثل Lookup و Table) حفظ می‌شوند و فقط ساختار نمایش و تجربه طراحی ارتقا می‌یابد.",
+          tag: "۱۳. کنترلرها و فیلدهای نسخه فعلی",
+          uxChip: "نقشه واقعی سیستم",
+          title: "نام واقعی کنترلرها و فیلدهای تنظیمات در نسخه فعلی فرمساز",
+          desc: "این فهرست دقیقاً بر اساس اسکرین‌شات‌های نسخه فعلی فرمساز است تا ساختار جدید بدون از دست رفتن هیچ قابلیت واقعی، روی همین موارد سوار شود.",
           html: `
             <div class="rich-content">
-              <div class="split-grid">
-                <div class="split-box is-accent">
-                  <h3>ویژگی‌های عمومی (مشترک همه فیلدها) <span class="status-chip status-yes">ثابت در پنل</span></h3>
-                  <ul class="split-list">
-                    <li><strong>محتوا و زبان:</strong> عنوان فارسی/انگلیسی (FA/EN) و متن راهنما</li>
-                    <li><strong>چیدمان و ظاهر:</strong> ردیف/ستون، عرض (<code>1/2</code> یا <code>1/1</code>)، جهت (<code>RTL/LTR</code>) و رنگ تاکید استاندارد</li>
-                    <li><strong>گردشکار:</strong> ترتیب، کد چاپ، دستور (<code>Command</code>)، <code>WfBox</code> مجاز</li>
-                    <li><strong>دسترسی و اعتبارسنجی:</strong> اجباری در گردشکار، قابل ویرایش توسط گیرنده/گردشکار، نمایش در هشدار</li>
-                  </ul>
+              <div class="inventory-grid">
+                <div class="inv-box">
+                  <h3>تنظیمات واقعی هر فیلد / ستون <span class="status-chip status-review">Add New Column</span></h3>
+                  <div>
+                    <div class="inv-sub">فیلدهای متنی و انتخابی</div>
+                    <div class="tag-cloud">
+                      <span class="ctrl-tag">Name (+ FA)</span>
+                      <span class="ctrl-tag">Order</span>
+                      <span class="ctrl-tag">Description</span>
+                      <span class="ctrl-tag">Command</span>
+                      <span class="ctrl-tag">Print Code</span>
+                      <span class="ctrl-tag">Allowed WfBox Name</span>
+                      <span class="ctrl-tag">Type of Information</span>
+                      <span class="ctrl-tag">Default Value</span>
+                      <span class="ctrl-tag">Show in Tab</span>
+                      <span class="ctrl-tag">Program Meta ColumnName</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="inv-sub">چک‌باکس‌های وضعیت، گردشکار و نمایش</div>
+                    <div class="tag-cloud">
+                      <span class="ctrl-tag is-flag">Is Editable By Receiver</span>
+                      <span class="ctrl-tag is-flag">Is Required In Wf</span>
+                      <span class="ctrl-tag is-flag">Is Editable in Workflow</span>
+                      <span class="ctrl-tag is-flag">Show in Alert</span>
+                      <span class="ctrl-tag is-flag">Required</span>
+                      <span class="ctrl-tag is-flag">Main Columns</span>
+                      <span class="ctrl-tag is-flag">Show in List</span>
+                      <span class="ctrl-tag is-flag">Right to Left</span>
+                      <span class="ctrl-tag is-flag">Force Read Only</span>
+                      <span class="ctrl-tag is-flag">Is Hidden</span>
+                      <span class="ctrl-tag is-flag">Save in AI</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="inv-sub">تنظیمات سطح کل فرم (بالای صفحه)</div>
+                    <div class="tag-cloud">
+                      <span class="ctrl-tag is-special">Form Name (+ FA)</span>
+                      <span class="ctrl-tag is-special">Command</span>
+                      <span class="ctrl-tag is-special">Form Category A / B</span>
+                      <span class="ctrl-tag is-special">Transmittal</span>
+                      <span class="ctrl-tag is-special">MegaForm</span>
+                      <span class="ctrl-tag is-special">Global</span>
+                      <span class="ctrl-tag is-special">Template Word / Excel File</span>
+                      <span class="ctrl-tag is-special">Related Projects</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="split-box">
-                  <h3>ویژگی‌های اختصاصی کنترل‌ها <span class="status-chip status-review">حفظ از نسخه قبل</span></h3>
-                  <ul class="split-list">
-                    <li><strong>Lookup / Select:</strong> انتخاب فرم/جدول مبدا، <code>Join List</code>، فیلتر و ستون نمایشی</li>
-                    <li><strong>Advanced Table:</strong> تعریف ستون‌ها، قوانین محاسبه و قابلیت <strong>Import اکسل سمت کلاینت</strong> (تسک مشترک با آقای حیدری)</li>
-                    <li><strong>Date:</strong> نوع تقویم پیش‌فرض (<code>PE/GE</code>) و نمایش هم‌زمان شمسی/قمری</li>
-                    <li><strong>File / Image / Map:</strong> محدودیت حجم و پسوند فایل، تنظیمات نمایش</li>
-                  </ul>
+                <div class="inv-box">
+                  <h3>لیست کنترلرهای واقعی <span class="status-chip status-yes">Type of Information</span></h3>
+                  <div>
+                    <div class="inv-sub">ورودی‌های پایه</div>
+                    <div class="tag-cloud">
+                      <span class="ctrl-tag">Text</span>
+                      <span class="ctrl-tag">RichText</span>
+                      <span class="ctrl-tag">Choice</span>
+                      <span class="ctrl-tag">Number</span>
+                      <span class="ctrl-tag">Date Time</span>
+                      <span class="ctrl-tag">Yes No</span>
+                      <span class="ctrl-tag">Hyper Link</span>
+                      <span class="ctrl-tag">Seqnial Number</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="inv-sub">Lookup، جدول و فایل</div>
+                    <div class="tag-cloud">
+                      <span class="ctrl-tag">Lookup</span>
+                      <span class="ctrl-tag">Lookup RealValue</span>
+                      <span class="ctrl-tag">Lookup AdvanceTable</span>
+                      <span class="ctrl-tag">Advance Lookup AdvanceTable</span>
+                      <span class="ctrl-tag">Lookup Image</span>
+                      <span class="ctrl-tag">Lookup Image RealValue</span>
+                      <span class="ctrl-tag">Lookup Attach File</span>
+                      <span class="ctrl-tag">Pfi Lookup</span>
+                      <span class="ctrl-tag">Table</span>
+                      <span class="ctrl-tag">Advance Table</span>
+                      <span class="ctrl-tag">Attach File</span>
+                      <span class="ctrl-tag">Picture Box</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="inv-sub">سازمانی، محاسباتی و چیدمان</div>
+                    <div class="tag-cloud">
+                      <span class="ctrl-tag">Post PickerList</span>
+                      <span class="ctrl-tag">Select User In Post</span>
+                      <span class="ctrl-tag">MePostSelector</span>
+                      <span class="ctrl-tag">Advance wf</span>
+                      <span class="ctrl-tag">Word Panel</span>
+                      <span class="ctrl-tag">Excel Panel</span>
+                      <span class="ctrl-tag">Calculated Field</span>
+                      <span class="ctrl-tag">Excel Calculator</span>
+                      <span class="ctrl-tag">Map</span>
+                      <span class="ctrl-tag">Tab</span>
+                      <span class="ctrl-tag">Title</span>
+                      <span class="ctrl-tag">Section</span>
+                      <span class="ctrl-tag">SubSection</span>
+                      <span class="ctrl-tag">Inventory</span>
+                      <span class="ctrl-tag">Inventory Field</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div class="note-strip">
-                <strong>قدم بعدی پس از تایید این مستند:</strong> ۱) تایید نهایی جدول اسلاید ۱۱ توسط دکتر ← ۲) نهایی‌سازی فرمت JSON/پکیج دیتا و هماهنگی نمایش با <strong>آقای موسوی</strong> (کلاینت ری‌اکت) ← ۳) همگام‌سازی ادمین وب با ادمین ویندوز (خانم محمودی و آقای ایمانی).
               </div>
             </div>
           `
