@@ -1046,113 +1046,59 @@
         {
           type: "rich",
           isDecision: true,
-          tag: "۱۳. کنترلرها و فیلدهای نسخه فعلی",
-          uxChip: "نقشه واقعی سیستم",
-          title: "نام واقعی کنترلرها و فیلدهای تنظیمات در نسخه فعلی فرمساز",
-          desc: "این فهرست دقیقاً بر اساس اسکرین‌شات‌های نسخه فعلی فرمساز است تا ساختار جدید بدون از دست رفتن هیچ قابلیت واقعی، روی همین موارد سوار شود.",
+          tag: "۱۳. تفاوت با نسخه فعلی",
+          uxChip: "مقایسه قبل و بعد",
+          title: "مقایسه نسخه فعلی فرمساز با نسخه جدید بصری",
+          desc: "تمام تفاوت‌های اصلی بین روش فعلی (جدول + مودال Add New Column) و نسخه جدید (بوم بصری سه‌بخشی) در یک نگاه.",
           html: `
             <div class="rich-content">
-              <div class="inventory-grid">
-                <div class="inv-box">
-                  <h3>تنظیمات واقعی هر فیلد / ستون <span class="status-chip status-review">Add New Column</span></h3>
-                  <div>
-                    <div class="inv-sub">فیلدهای متنی و انتخابی</div>
-                    <div class="tag-cloud">
-                      <span class="ctrl-tag">Name (+ FA)</span>
-                      <span class="ctrl-tag">Order</span>
-                      <span class="ctrl-tag">Description</span>
-                      <span class="ctrl-tag">Command</span>
-                      <span class="ctrl-tag">Print Code</span>
-                      <span class="ctrl-tag">Allowed WfBox Name</span>
-                      <span class="ctrl-tag">Type of Information</span>
-                      <span class="ctrl-tag">Default Value</span>
-                      <span class="ctrl-tag">Show in Tab</span>
-                      <span class="ctrl-tag">Program Meta ColumnName</span>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="inv-sub">چک‌باکس‌های وضعیت، گردشکار و نمایش</div>
-                    <div class="tag-cloud">
-                      <span class="ctrl-tag is-flag">Is Editable By Receiver</span>
-                      <span class="ctrl-tag is-flag">Is Required In Wf</span>
-                      <span class="ctrl-tag is-flag">Is Editable in Workflow</span>
-                      <span class="ctrl-tag is-flag">Show in Alert</span>
-                      <span class="ctrl-tag is-flag">Required</span>
-                      <span class="ctrl-tag is-flag">Main Columns</span>
-                      <span class="ctrl-tag is-flag">Show in List</span>
-                      <span class="ctrl-tag is-flag">Right to Left</span>
-                      <span class="ctrl-tag is-flag">Force Read Only</span>
-                      <span class="ctrl-tag is-flag">Is Hidden</span>
-                      <span class="ctrl-tag is-flag">Save in AI</span>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="inv-sub">تنظیمات سطح کل فرم (بالای صفحه)</div>
-                    <div class="tag-cloud">
-                      <span class="ctrl-tag is-special">Form Name (+ FA)</span>
-                      <span class="ctrl-tag is-special">Command</span>
-                      <span class="ctrl-tag is-special">Form Category A / B</span>
-                      <span class="ctrl-tag is-special">Transmittal</span>
-                      <span class="ctrl-tag is-special">MegaForm</span>
-                      <span class="ctrl-tag is-special">Global</span>
-                      <span class="ctrl-tag is-special">Template Word / Excel File</span>
-                      <span class="ctrl-tag is-special">Related Projects</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="inv-box">
-                  <h3>لیست کنترلرهای واقعی <span class="status-chip status-yes">Type of Information</span></h3>
-                  <div>
-                    <div class="inv-sub">ورودی‌های پایه</div>
-                    <div class="tag-cloud">
-                      <span class="ctrl-tag">Text</span>
-                      <span class="ctrl-tag">RichText</span>
-                      <span class="ctrl-tag">Choice</span>
-                      <span class="ctrl-tag">Number</span>
-                      <span class="ctrl-tag">Date Time</span>
-                      <span class="ctrl-tag">Yes No</span>
-                      <span class="ctrl-tag">Hyper Link</span>
-                      <span class="ctrl-tag">Seqnial Number</span>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="inv-sub">Lookup، جدول و فایل</div>
-                    <div class="tag-cloud">
-                      <span class="ctrl-tag">Lookup</span>
-                      <span class="ctrl-tag">Lookup RealValue</span>
-                      <span class="ctrl-tag">Lookup AdvanceTable</span>
-                      <span class="ctrl-tag">Advance Lookup AdvanceTable</span>
-                      <span class="ctrl-tag">Lookup Image</span>
-                      <span class="ctrl-tag">Lookup Image RealValue</span>
-                      <span class="ctrl-tag">Lookup Attach File</span>
-                      <span class="ctrl-tag">Pfi Lookup</span>
-                      <span class="ctrl-tag">Table</span>
-                      <span class="ctrl-tag">Advance Table</span>
-                      <span class="ctrl-tag">Attach File</span>
-                      <span class="ctrl-tag">Picture Box</span>
-                    </div>
-                  </div>
-                  <div>
-                    <div class="inv-sub">سازمانی، محاسباتی و چیدمان</div>
-                    <div class="tag-cloud">
-                      <span class="ctrl-tag">Post PickerList</span>
-                      <span class="ctrl-tag">Select User In Post</span>
-                      <span class="ctrl-tag">MePostSelector</span>
-                      <span class="ctrl-tag">Advance wf</span>
-                      <span class="ctrl-tag">Word Panel</span>
-                      <span class="ctrl-tag">Excel Panel</span>
-                      <span class="ctrl-tag">Calculated Field</span>
-                      <span class="ctrl-tag">Excel Calculator</span>
-                      <span class="ctrl-tag">Map</span>
-                      <span class="ctrl-tag">Tab</span>
-                      <span class="ctrl-tag">Title</span>
-                      <span class="ctrl-tag">Section</span>
-                      <span class="ctrl-tag">SubSection</span>
-                      <span class="ctrl-tag">Inventory</span>
-                      <span class="ctrl-tag">Inventory Field</span>
-                    </div>
-                  </div>
-                </div>
+              <div class="matrix-wrap">
+                <table class="matrix">
+                  <thead>
+                    <tr>
+                      <th>بخش</th>
+                      <th>نسخه فعلی (جدول + مودال)</th>
+                      <th>نسخه جدید (فرمساز بصری)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-title">اضافه کردن فیلد</td>
+                      <td>دکمه <code>+</code> بالای جدول ← باز شدن مودال <code>Add New Column</code> ← جستجو در دراپ‌داون <code>Type of Information</code></td>
+                      <td>پنل بصری کنترلرها در راست با جستجوی سریع و <strong>کشیدن و رها کردن (Drag &amp; Drop)</strong> روی بوم</td>
+                    </tr>
+                    <tr>
+                      <td class="col-title">ترتیب و چیدمان (<code>Order</code>)</td>
+                      <td>وارد کردن دستی عدد <code>Order</code> در جدول بدون دیدن شکل واقعی فرم</td>
+                      <td>جابجایی فیلدها روی بوم ۲ ستونه و <strong>به‌روزرسانی خودکار <code>Order</code></strong></td>
+                    </tr>
+                    <tr>
+                      <td class="col-title">ویرایش فیلد</td>
+                      <td>باز و بسته کردن مودال جداگانه برای ویرایش هر ردیف جدول</td>
+                      <td>کلیک روی فیلد در بوم و ویرایش فوری در پنل ثابت سمت چپ (بدون مودال)</td>
+                    </tr>
+                    <tr>
+                      <td class="col-title">حذف، عرض و جهت</td>
+                      <td>حذف از آیکون بالای جدول؛ <code>Right to Left</code> فقط داخل مودال؛ بدون انتخاب عرض ۱/۲ یا ۱/۱</td>
+                      <td>ضربدر حذف، تغییر عرض (<code>1/2</code> و <code>1/1</code>) و <code>RTL/LTR</code> مستقیم روی کارت + دکمه حذف در پایین پنل</td>
+                    </tr>
+                    <tr>
+                      <td class="col-title">تنظیمات گردشکار</td>
+                      <td>چیدمان فشرده و پخش در مودال (<code>Command</code>، <code>Print Code</code>، <code>Allowed WfBox Name</code> و چک‌باکس‌ها)</td>
+                      <td>جداشده و مرتب در بخش پایین پنل چپ تا بخش اصلی (<code>Name</code> و <code>Description</code>) خلوت بماند</td>
+                    </tr>
+                    <tr>
+                      <td class="col-title">رنگ تاکید و تقویم</td>
+                      <td>بدون رنگ تاکید؛ بدون سوییچ سریع تقویم روی فیلد <code>Date Time</code></td>
+                      <td>۶ رنگ تاکید آماده + نمایش هم‌زمان شمسی/قمری و سوییچ سریع <code>PE / GE</code> روی خود کارت</td>
+                    </tr>
+                    <tr>
+                      <td class="col-title">پیش‌نمایش فرم</td>
+                      <td>در حین طراحی دیده نمی‌شود؛ باید ذخیره و در صفحه دیگری تست شود</td>
+                      <td><strong>پیش‌نمایش زنده تعاملی</strong> در دو نمای دسکتاپ و موبایل پیش از ذخیره نهایی</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           `
