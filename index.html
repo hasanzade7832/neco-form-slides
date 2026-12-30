@@ -558,6 +558,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       transition: border-color 0.2s, background 0.2s, transform 0.15s;
     }
 
@@ -575,6 +576,8 @@
     .dots {
       display: flex;
       align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
@@ -609,6 +612,7 @@
       color: var(--ink-muted);
       min-width: 52px;
       text-align: center;
+      flex-shrink: 0;
     }
 
     /* Slide Overview Modal */
@@ -732,10 +736,18 @@
 
     @media (max-width: 768px) {
       .deck-shell {
-        padding: 12px;
+        height: 100vh;
+        height: 100dvh;
+        padding: 10px 10px 14px;
+        gap: 10px;
       }
       .brand-badge {
         display: none;
+      }
+      .slide-card {
+        padding: 12px 12px 14px;
+        gap: 10px;
+        border-radius: 16px;
       }
       .principles-grid,
       .toc-grid {
@@ -744,7 +756,34 @@
       .caption-bar {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+        gap: 6px;
+      }
+      .caption-text h2 {
+        font-size: 14.5px;
+      }
+      .caption-text p {
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .deck-footer {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0 4px;
+        gap: 10px;
+      }
+      .dots {
+        display: none;
+      }
+      .nav-btn {
+        width: 44px;
+        height: 44px;
+        background: rgba(30, 41, 59, 0.92);
+        border-color: rgba(148, 163, 184, 0.35);
+      }
+      .slide-counter {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #f8fafc;
       }
     }
   </style>
@@ -759,8 +798,6 @@
       </div>
       <div class="deck-actions">
         <button id="tocBtn" type="button" class="pill-btn">📑 فهرست اسلایدها</button>
-        <button id="autoPlayBtn" type="button" class="pill-btn">▶ پخش خودکار</button>
-        <button id="fullscreenBtn" type="button" class="pill-btn">⛶ تمام‌صفحه</button>
       </div>
     </header>
 
@@ -1106,15 +1143,12 @@
       ];
 
       let index = 0;
-      let timer = null;
 
       const card = document.getElementById("slideCard");
       const dotsWrap = document.getElementById("dotsWrap");
       const counter = document.getElementById("counter");
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
-      const autoPlayBtn = document.getElementById("autoPlayBtn");
-      const fullscreenBtn = document.getElementById("fullscreenBtn");
       const tocBtn = document.getElementById("tocBtn");
       const tocDialog = document.getElementById("tocDialog");
       const tocGrid = document.getElementById("tocGrid");
@@ -1184,11 +1218,6 @@
         nextBtn.disabled = index === SLIDES.length - 1;
       }
 
-      function goNextLoop() {
-        index = (index + 1) % SLIDES.length;
-        renderSlide();
-      }
-
       function goPrev() {
         if (index > 0) {
           index -= 1;
@@ -1225,26 +1254,31 @@
         }
       });
 
-      autoPlayBtn.addEventListener("click", () => {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-          autoPlayBtn.classList.remove("is-active");
-          autoPlayBtn.textContent = "▶ پخش خودکار";
-        } else {
-          autoPlayBtn.classList.add("is-active");
-          autoPlayBtn.textContent = "⏸ توقف پخش";
-          timer = setInterval(goNextLoop, 5500);
-        }
-      });
+      // Touch swipe navigation on mobile (skip horizontal scroll inside tables)
+      let touchStartX = null;
+      let touchStartY = null;
+      let touchInsideScroll = false;
 
-      fullscreenBtn.addEventListener("click", () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.();
+      card.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchInsideScroll = Boolean(e.target.closest(".matrix-wrap"));
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      card.addEventListener("touchend", (e) => {
+        if (touchInsideScroll || touchStartX === null || touchStartY === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (dx < 0) {
+          goNext();
         } else {
-          document.exitFullscreen?.();
+          goPrev();
         }
-      });
+      }, { passive: true });
 
       renderSlide();
     })();
