@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ارائه تعاملی UX/UI — فرمساز بصری نکو</title>
+  <style>
+    @font-face {
+      font-family: "IRANSans";
+      src: url("./fonts/IRANSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "IRANSans";
+      src: url("./fonts/IRANSans-Medium.ttf") format("truetype");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "IRANSans";
+      src: url("./fonts/IRANSans-Bold.ttf") format("truetype");
+      font-weight: 700;
+    }
+
+    :root {
+      --bg-deep: #090e1a;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.18);
+      --ink: #f8fafc;
+      --ink-muted: #cbd5e1;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: "IRANSans", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(14, 165, 233, 0.14), transparent 45%),
+        var(--bg-deep);
+    }
+
+    .deck-shell {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 28px 18px;
+      gap: 14px;
+    }
+
+    /* Top Minimal Bar */
+    .deck-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.2);
+    }
+
+    .pill-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Slide Stage */
+    .slide-stage {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .slide-card {
+      width: min(1020px, 100%);
+      height: 100%;
+      max-height: 680px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+      padding: 18px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    /* Top Visual Showcase */
+    .visual-frame {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      animation: zoomReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .slide-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      animation: fadeDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    /* Bottom Short UX Caption */
+    .caption-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 2px 4px 0;
+      animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    }
+
+    .caption-text h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .caption-text p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      max-width: 780px;
+    }
+
+    .ux-chip {
+      flex-shrink: 0;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Bottom Navigation */
+    .deck-footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+    }
+
+    .dot.is-active {
+      width: 26px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .slide-counter {
+      font-size: 12px;
+      color: var(--ink-muted);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    @keyframes zoomReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.965) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .deck-shell {
+        padding: 12px;
+      }
+      .caption-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <header class="deck-topbar">
+      <div class="deck-brand">
+        <span class="brand-dot"></span>
+        <span>فرمساز بصری نکو — ارائه تجربه کاربری</span>
+      </div>
+      <div class="deck-actions">
+        <button id="autoPlayBtn" type="button" class="pill-btn">▶ پخش خودکار</button>
+        <button id="fullscreenBtn" type="button" class="pill-btn">⛶ تمام‌صفحه</button>
+      </div>
+    </header>
+
+    <main class="slide-stage">
+      <article id="slideCard" class="slide-card"></article>
+    </main>
+
+    <footer class="deck-footer">
+      <!-- In RTL: Prev is on the right (arrow pointing right), Next is on the left (arrow pointing left) -->
+      <button id="prevBtn" type="button" class="nav-btn" aria-label="اسلاید قبلی" title="اسلاید قبلی">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div id="dotsWrap" class="dots"></div>
+      <span id="counter" class="slide-counter">۱ / ۹</span>
+      <button id="nextBtn" type="button" class="nav-btn" aria-label="اسلاید بعدی" title="اسلاید بعدی">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const SLIDES = [
+        {
+          image: "./assets/slide-overview.png",
+          tag: "۱. نمای کلی استودیو",
+          uxChip: "معماری سه‌بخشی",
+          title: "فضای کاری متمرکز و بدون شلوغی",
+          desc: "ابزارهای طراحی در راست، بوم فرم در مرکز و تنظیمات فیلد در چپ قرار دارند تا طراح بدون جابجایی بین صفحات و منوهای تو در تو، فرم را سریع بسازد."
+        },
+        {
+          image: "./assets/sec-palette.png",
+          tag: "۲. پنل کنترلرها",
+          uxChip: "اسکن سریع",
+          title: "چینش وسط‌چین کنترلرها همراه با جستجوی لحظه‌ای",
+          desc: "کنترلرها بدون تب‌های دسته‌بندی اضافی در یک شبکه متقارن و وسط‌چین نمایش داده می‌شوند تا طراح با یک نگاه یا جستجوی سریع ابزار موردنظر را پیدا کند."
+        },
+        {
+          image: "./assets/sec-canvas.png",
+          tag: "۳. علت چیدمان ۲ ستونه",
+          uxChip: "ریتم و خوانایی",
+          title: "چرا حداکثر ۲ ستون در هر ردیف؟",
+          desc: "در فرم‌های طولانی با ردیف‌های زیاد، ستون‌های بیشتر باعث فشردگی و شلوغی آزاردهنده می‌شوند؛ محدودیت ۲ ستون نظم بصری، تعادل و سرعت تکمیل فرم را تضمین می‌کند."
+        },
+        {
+          image: "./assets/sec-dnd.png",
+          tag: "۴. جابجایی هوشمند",
+          uxChip: "Drag & Drop",
+          title: "جابجایی آزاد در جای خالی و کوچک‌شدن خودکار",
+          desc: "طراح می‌تواند هر فیلد (حتی تمام‌عرض مثل توضیحات) را به جای خالی کنار فیلد دیگر بکشد تا عرض آن خودکار به نیم‌عرض تبدیل شده و در همان ستون بنشیند."
+        },
+        {
+          image: "./assets/sec-card.png",
+          tag: "۵. کنترل‌های روی کارت",
+          uxChip: "ویرایش مستقیم",
+          title: "ضربدر بالا چپ، تغییر عرض (۱/۱ و ۱/۲) و RTL/LTR اختصاصی",
+          desc: "تمام ابزارهای پرکاربرد روی خود کارت قرار دارند تا بدون مراجعه به پنل کناری، فیلد را حذف کنید، عرضش را باز یا جمع کنید و جهت یا تقویمش را تغییر دهید."
+        },
+        {
+          image: "./assets/sec-inspector-top.png",
+          tag: "۶. مشخصات و رنگ‌بندی",
+          uxChip: "برچسب دوزبانه + رنگ",
+          title: "عنوان فارسی/انگلیسی (FA/EN) و ۶ رنگ تاکید",
+          desc: "برای هر فیلد می‌توان برچسب دوزبانه و متن راهنما تعریف کرد و با ۶ رنگ تاکید استاندارد، فیلدهای مهم یا هشداردهنده را در نگاه اول متمایز نمود."
+        },
+        {
+          image: "./assets/sec-inspector-wf.png",
+          tag: "۷. تنظیمات تکمیلی و حذف فیلد",
+          uxChip: "دسترسی سریع",
+          title: "تنظیمات گردشکار و دکمه حذف در پایین پنل",
+          desc: "بقیه‌ی فیلدهای تنظیمی و دکمه‌ی حذف فیلد به‌صورت یکجا در پایین پنل تنظیمات قرار گرفته‌اند تا بدون شلوغ‌کردن بخش اصلی در دسترس باشند."
+        },
+        {
+          image: "./assets/sec-calendar.png",
+          tag: "۸. تقویم هوشمند",
+          uxChip: "شمسی · قمری · میلادی",
+          title: "تقویم یکپارچه با سوییچ سریع PE / GE",
+          desc: "فیلد تاریخ هم‌زمان از تقویم شمسی و قمری پشتیبانی می‌کند و با زدن دکمه‌ی PE / GE روی خود فیلد می‌توان تقویم آن را به میلادی یا شمسی تغییر داد."
+        },
+        {
+          image: "./assets/sec-preview.png",
+          tag: "۹. پیش‌نمایش زنده",
+          uxChip: "دسکتاپ و موبایل",
+          title: "آزمایش واقعی فرم در دسکتاپ و موبایل",
+          desc: "پیش از ذخیره نهایی، تمام ورودی‌ها، لیست‌ها و تقویم‌ها به‌صورت تعاملی و واقعی با فونت‌های ایران‌سنس و وزیرمتن در دو نمای دسکتاپ و موبایل بررسی می‌شوند."
+        }
+      ];
+
+      let index = 0;
+      let timer = null;
+
+      const card = document.getElementById("slideCard");
+      const dotsWrap = document.getElementById("dotsWrap");
+      const counter = document.getElementById("counter");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const autoPlayBtn = document.getElementById("autoPlayBtn");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+      function renderSlide() {
+        const s = SLIDES[index];
+        card.innerHTML = `
+          <div class="visual-frame">
+            <img src="${s.image}" alt="${s.title}" />
+            <span class="slide-tag">${s.tag}</span>
+          </div>
+          <div class="caption-bar">
+            <div class="caption-text">
+              <h2>${s.title}</h2>
+              <p>${s.desc}</p>
+            </div>
+            <span class="ux-chip">${s.uxChip}</span>
+          </div>
+        `;
+
+        dotsWrap.innerHTML = "";
+        SLIDES.forEach((_, i) => {
+          const d = document.createElement("button");
+          d.type = "button";
+          d.className = "dot" + (i === index ? " is-active" : "");
+          d.setAttribute("aria-label", `اسلاید ${i + 1}`);
+          d.addEventListener("click", () => {
+            index = i;
+            renderSlide();
+          });
+          dotsWrap.appendChild(d);
+        });
+
+        counter.textContent = `${(index + 1).toLocaleString("fa-IR")} / ${SLIDES.length.toLocaleString("fa-IR")}`;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === SLIDES.length - 1;
+      }
+
+      function goNextLoop() {
+        index = (index + 1) % SLIDES.length;
+        renderSlide();
+      }
+
+      function goPrev() {
+        if (index > 0) {
+          index -= 1;
+          renderSlide();
+        }
+      }
+
+      function goNext() {
+        if (index < SLIDES.length - 1) {
+          index += 1;
+          renderSlide();
+        }
+      }
+
+      prevBtn.addEventListener("click", goPrev);
+      nextBtn.addEventListener("click", goNext);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" || e.key === " ") {
+          goNext();
+        } else if (e.key === "ArrowRight") {
+          goPrev();
+        }
+      });
+
+      autoPlayBtn.addEventListener("click", () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          autoPlayBtn.classList.remove("is-active");
+          autoPlayBtn.textContent = "▶ پخش خودکار";
+        } else {
+          autoPlayBtn.classList.add("is-active");
+          autoPlayBtn.textContent = "⏸ توقف پخش";
+          timer = setInterval(goNextLoop, 4500);
+        }
+      });
+
+      fullscreenBtn.addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>
+
