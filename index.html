@@ -102,6 +102,191 @@
       gap: 8px;
     }
 
+    .pill-btn.is-send {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #a7f3d0;
+    }
+
+    .pill-btn.is-send:hover {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: var(--green);
+    }
+
+    .comment-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .comment-bar:focus-within {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: rgba(30, 41, 59, 0.78);
+    }
+
+    .comment-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 2px 4px;
+    }
+
+    .comment-input::placeholder {
+      color: var(--ink-dim);
+    }
+
+    .comment-status {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: #6ee7b7;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .comment-status.is-visible {
+      opacity: 1;
+    }
+
+    .fb-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fb-name-input {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    .fb-name-input:focus {
+      border-color: var(--accent);
+    }
+
+    .fb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 44vh;
+      overflow-y: auto;
+    }
+
+    .fb-item {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fb-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fb-item-head small {
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .fb-jump-btn {
+      background: transparent;
+      border: 0;
+      color: var(--ink-dim);
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .fb-jump-btn:hover {
+      color: #fff;
+    }
+
+    .fb-item p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .fb-empty {
+      text-align: center;
+      color: var(--ink-dim);
+      font-size: 12.5px;
+      padding: 20px 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+    }
+
+    .fb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fb-msg {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .fb-msg.is-ok {
+      color: #6ee7b7;
+    }
+
+    .fb-msg.is-err {
+      color: #fca5a5;
+    }
+
+    .fb-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn.is-primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    .pill-btn.is-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      background: var(--green);
+    }
+
+    .pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .pill-btn {
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -797,7 +982,8 @@
         <span class="brand-badge">UX/UI + مستند تصمیمات طراحی</span>
       </div>
       <div class="deck-actions">
-        <button id="tocBtn" type="button" class="pill-btn">📑 فهرست اسلایدها</button>
+        <button id="sendFeedbackBtn" type="button" class="pill-btn is-send">📤 ارسال نظرات</button>
+        <button id="tocBtn" type="button" class="pill-btn">📑 فهرست</button>
       </div>
     </header>
 
@@ -824,6 +1010,24 @@
       <button id="closeTocBtn" type="button" class="pill-btn">بستن ✕</button>
     </div>
     <div id="tocGrid" class="toc-grid"></div>
+  </dialog>
+
+  <dialog id="feedbackDialog" class="toc-dialog" aria-label="ارسال نظرات">
+    <div class="toc-head">
+      <h3>جمع‌بندی و ارسال نظرات به ایمیل</h3>
+      <button id="closeFeedbackBtn" type="button" class="pill-btn">بستن ✕</button>
+    </div>
+    <div class="fb-body">
+      <input id="reviewerNameInput" type="text" class="fb-name-input" placeholder="نام شما (اختیاری)" />
+      <div id="fbList" class="fb-list"></div>
+      <div class="fb-actions">
+        <div id="fbMsg" class="fb-msg"></div>
+        <div class="fb-btns">
+          <button id="clearCommentsBtn" type="button" class="pill-btn">پاک‌کردن همه</button>
+          <button id="submitFeedbackBtn" type="button" class="pill-btn is-primary">ارسال به ایمیل ✉</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 
   <script>
@@ -1137,7 +1341,17 @@
         }
       ];
 
+      const WEB3FORMS_KEY = "94f8f27d-fe0f-4bdf-8c56-06d3ceb57a72";
+      const STORAGE_KEY = "neco_slide_comments_v1";
+      const NAME_KEY = "neco_slide_reviewer_v1";
+
       let index = 0;
+      let comments = {};
+      try {
+        comments = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+      } catch {
+        comments = {};
+      }
 
       const card = document.getElementById("slideCard");
       const dotsWrap = document.getElementById("dotsWrap");
@@ -1148,15 +1362,94 @@
       const tocDialog = document.getElementById("tocDialog");
       const tocGrid = document.getElementById("tocGrid");
       const closeTocBtn = document.getElementById("closeTocBtn");
+      const sendFeedbackBtn = document.getElementById("sendFeedbackBtn");
+      const feedbackDialog = document.getElementById("feedbackDialog");
+      const closeFeedbackBtn = document.getElementById("closeFeedbackBtn");
+      const reviewerNameInput = document.getElementById("reviewerNameInput");
+      const fbList = document.getElementById("fbList");
+      const fbMsg = document.getElementById("fbMsg");
+      const clearCommentsBtn = document.getElementById("clearCommentsBtn");
+      const submitFeedbackBtn = document.getElementById("submitFeedbackBtn");
+
+      try {
+        reviewerNameInput.value = localStorage.getItem(NAME_KEY) || "";
+      } catch {}
+
+      reviewerNameInput.addEventListener("input", () => {
+        try {
+          localStorage.setItem(NAME_KEY, reviewerNameInput.value);
+        } catch {}
+      });
+
+      function saveComments() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+        } catch {}
+      }
+
+      function getFilledComments() {
+        return SLIDES
+          .map((s, i) => ({ index: i, tag: s.tag, title: s.title, text: (comments[i] || "").trim() }))
+          .filter((item) => item.text.length > 0);
+      }
+
+      function updateFeedbackBadge() {
+        const count = getFilledComments().length;
+        sendFeedbackBtn.textContent = count > 0
+          ? `📤 ارسال نظرات (${count.toLocaleString("fa-IR")})`
+          : "📤 ارسال نظرات";
+      }
+
+      function renderFeedbackModal() {
+        const items = getFilledComments();
+        fbMsg.textContent = "";
+        fbMsg.className = "fb-msg";
+        fbList.innerHTML = "";
+
+        if (!items.length) {
+          fbList.innerHTML = `<div class="fb-empty">هنوز نظری زیر هیچ اسلایدی نوشته نشده است.<br>در کادر پایین هر اسلاید نظر خود را بنویسید، سپس از این بخش یکجا ارسال کنید.</div>`;
+          submitFeedbackBtn.disabled = true;
+          clearCommentsBtn.disabled = true;
+          return;
+        }
+
+        submitFeedbackBtn.disabled = false;
+        clearCommentsBtn.disabled = false;
+        items.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "fb-item";
+          const head = document.createElement("div");
+          head.className = "fb-item-head";
+          const lbl = document.createElement("small");
+          lbl.textContent = `${item.tag} — ${item.title}`;
+          const jump = document.createElement("button");
+          jump.type = "button";
+          jump.className = "fb-jump-btn";
+          jump.textContent = "رفتن به اسلاید ↗";
+          jump.addEventListener("click", () => {
+            index = item.index;
+            renderSlide();
+            feedbackDialog.close();
+          });
+          head.appendChild(lbl);
+          head.appendChild(jump);
+          const p = document.createElement("p");
+          p.textContent = item.text;
+          box.appendChild(head);
+          box.appendChild(p);
+          fbList.appendChild(box);
+        });
+      }
 
       function renderToc() {
         tocGrid.innerHTML = "";
         SLIDES.forEach((s, i) => {
+          const hasNote = Boolean((comments[i] || "").trim());
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "toc-item" + (s.isDecision ? " is-decision" : "") + (i === index ? " is-active" : "");
           btn.innerHTML = `
-            <small>${s.tag} · ${s.uxChip}</small>
+            <small>${s.tag} · ${s.uxChip}${hasNote ? " · 💬" : ""}</small>
             <strong>${s.title}</strong>
           `;
           btn.addEventListener("click", () => {
@@ -1172,6 +1465,7 @@
         const s = SLIDES[index];
         const tagClass = "slide-tag" + (s.isDecision ? " is-decision" : "");
         const chipClass = "ux-chip" + (s.isDecision ? " is-decision" : "");
+        const currentNote = comments[index] || "";
 
         const visualContent = s.type === "rich"
           ? `<div class="visual-frame is-rich">
@@ -1192,7 +1486,26 @@
             </div>
             <span class="${chipClass}">${s.uxChip}</span>
           </div>
+          <div class="comment-bar">
+            <span aria-hidden="true" style="font-size:13px;opacity:0.8;">💬</span>
+            <input id="slideCommentInput" type="text" class="comment-input" placeholder="نظر یا کامنت درباره این اسلاید..." aria-label="نظر درباره این اسلاید" />
+            <span id="commentSavedStatus" class="comment-status${currentNote.trim() ? " is-visible" : ""}">ذخیره شد ✓</span>
+          </div>
         `;
+
+        const commentInput = document.getElementById("slideCommentInput");
+        const commentStatus = document.getElementById("commentSavedStatus");
+        commentInput.value = currentNote;
+        commentInput.addEventListener("input", () => {
+          comments[index] = commentInput.value;
+          saveComments();
+          updateFeedbackBadge();
+          if (commentInput.value.trim()) {
+            commentStatus.classList.add("is-visible");
+          } else {
+            commentStatus.classList.remove("is-visible");
+          }
+        });
 
         dotsWrap.innerHTML = "";
         SLIDES.forEach((sl, i) => {
@@ -1211,6 +1524,7 @@
         counter.textContent = `${(index + 1).toLocaleString("fa-IR")} / ${SLIDES.length.toLocaleString("fa-IR")}`;
         prevBtn.disabled = index === 0;
         nextBtn.disabled = index === SLIDES.length - 1;
+        updateFeedbackBadge();
       }
 
       function goPrev() {
@@ -1240,8 +1554,72 @@
         if (e.target === tocDialog) tocDialog.close();
       });
 
+      sendFeedbackBtn.addEventListener("click", () => {
+        renderFeedbackModal();
+        feedbackDialog.showModal();
+      });
+
+      closeFeedbackBtn.addEventListener("click", () => feedbackDialog.close());
+      feedbackDialog.addEventListener("click", (e) => {
+        if (e.target === feedbackDialog) feedbackDialog.close();
+      });
+
+      clearCommentsBtn.addEventListener("click", () => {
+        comments = {};
+        saveComments();
+        renderSlide();
+        renderFeedbackModal();
+      });
+
+      submitFeedbackBtn.addEventListener("click", async () => {
+        const items = getFilledComments();
+        if (!items.length) return;
+
+        const reviewer = reviewerNameInput.value.trim() || "نامشخص";
+        const messageBody = items
+          .map((item) => `• ${item.tag} — ${item.title}\n  نظر: ${item.text}`)
+          .join("\n\n");
+
+        submitFeedbackBtn.disabled = true;
+        submitFeedbackBtn.textContent = "در حال ارسال...";
+        fbMsg.textContent = "";
+        fbMsg.className = "fb-msg";
+
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `نظرات اسلایدهای فرمساز نکو (${items.length} مورد)`,
+              from_name: reviewer,
+              name: reviewer,
+              message: messageBody
+            })
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            fbMsg.textContent = "نظرات با موفقیت به ایمیل ارسال شد ✓";
+            fbMsg.className = "fb-msg is-ok";
+          } else {
+            throw new Error(data.message || "خطا در ارسال");
+          }
+        } catch (err) {
+          fbMsg.textContent = "ارسال ناموفق بود؛ لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.";
+          fbMsg.className = "fb-msg is-err";
+        } finally {
+          submitFeedbackBtn.disabled = false;
+          submitFeedbackBtn.textContent = "ارسال به ایمیل ✉";
+        }
+      });
+
       document.addEventListener("keydown", (e) => {
-        if (tocDialog.open) return;
+        if (tocDialog.open || feedbackDialog.open) return;
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
         if (e.key === "ArrowLeft" || e.key === " ") {
           goNext();
         } else if (e.key === "ArrowRight") {
@@ -1249,14 +1627,14 @@
         }
       });
 
-      // Touch swipe navigation on mobile (skip horizontal scroll inside tables)
+      // Touch swipe navigation on mobile (skip horizontal scroll inside tables & comment input)
       let touchStartX = null;
       let touchStartY = null;
       let touchInsideScroll = false;
 
       card.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
-        touchInsideScroll = Boolean(e.target.closest(".matrix-wrap"));
+        touchInsideScroll = Boolean(e.target.closest(".matrix-wrap, .comment-bar, input, textarea, button"));
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
